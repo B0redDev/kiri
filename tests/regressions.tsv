@@ -213,6 +213,7 @@ body-too-large-answered	#651	a request body over 8 MiB to an endpoint that does 
 body-too-large-chunked	#651	the same with a chunked body: an empty reply where a 413 belongs
 build-65-layers-run	#253	an image of 60 or more layers failed to start: the overlay options naming every layer did not fit in one page
 build-65-layers-lowest	#253	the lowest layer of a 65-layer image must be in its container
+crates/kiri/src/doctor.rs::wsl_docker_is_not_sent_to_the_windows_named_pipe_context	#1459	in the WSL engine distro kiri doctor suggested docker context use kiri, whose context is Windows's named pipe that a Linux docker can't use
 dockerfw-internet	#247	with Docker on the same Linux host its FORWARD policy drop dropped every container's traffic, though Kiri's own table accepted it: no DNS, no internet
 dockerfw-rules	#247	Kiri's rules in Docker's DOCKER-USER chain, for IPv4 and IPv6, added when Docker's firewall appears while the engine runs
 dockerfw-docker-kept-apart	#247	letting Kiri's containers through Docker's firewall must not let them into a container on Docker's own bridge
@@ -826,4 +827,8 @@ crates/kiri/src/ui/compose.rs::env_file_drafts_hide_both_readings_and_stamp_incl
 crates/kiri/src/ui/compose.rs::env_file_alias_in_a_draft_or_include_refuses_a_pipe_before_compose	#1373	An env_file alias in a draft or included file could hold Compose reading a pipe
 exec-workdir-missing-fails	#1461	docker exec -w with a missing directory created it as root and ran the command instead of failing with no such file or directory
 exec-workdir-missing-not-made	#1461	docker exec -w with a missing directory left that directory behind, owned by root, in the container
-crates/kiri/src/doctor.rs::wsl_docker_is_not_sent_to_the_windows_named_pipe_context	#1459	in the WSL engine distro kiri doctor suggested docker context use kiri, whose context is Windows's named pipe that a Linux docker can't use
+crates/kiri-init/src/linux/layers.rs::inventory_records_each_layer_size_in_its_marker_once	#1476	The boot layer inventory walked every file of every layer each time; a large store took minutes, past the host's 30 s timeout, so no VM boot ever finished
+crates/kiri-init/src/linux/layers.rs::inventory_past_its_budget_reports_unmeasured_layers_as_zero	#1476	Measuring layers not yet recorded had no time limit, even inside one layer of hundreds of thousands of files, so the inventory could outlast the host's timeout
+crates/kiri-init/src/linux/layers.rs::recording_a_size_neither_revives_a_marker_nor_follows_a_link	#1476	Recording a layer's size must not bring back the marker of a layer retired meanwhile, clobber a concurrently replaced marker inode, or write through a link at the temporary name
+crates/kiri-init/src/linux/layers.rs::layers_left_unmeasured_are_measured_by_a_child	#1476	A layer larger than the boot's measuring budget was cut short at every boot and never measured, costing the whole budget each time
+crates/kiri-init/src/linux/layers.rs::failed_or_non_dir_layer_walk_returns_none	#1476	A failed or incomplete layer disk walk returned 0 or a partial count and would persist it permanently in the .done marker
